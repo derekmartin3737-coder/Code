@@ -1,0 +1,40 @@
+--- a/src/demo_repo/legacy_queries.py
++++ b/src/demo_repo/legacy_queries.py
+@@ -6,23 +6,19 @@
+ 
+ 
+ def user_names(session: Session) -> list[str]:
+-    statement = select([User.name])
++    statement = select(User.name)
+     return list(session.execute(statement).scalars())
+ 
+ 
+ def get_user(session: Session, user_id: int) -> User | None:
+-    return session.query(User).get(user_id)
++    return session.get(User, user_id)
+ 
+ 
+ def users_with_addresses(session: Session) -> list[User]:
+     return list(
+-        session.query(User).options(joinedload("addresses")).join("addresses").all()
++        session.query(User).options(joinedload(User.addresses)).join(User.addresses).all()
+     )
+ 
+ 
+ def rename_user(user_table: Table, user_id: int, new_name: str) -> Update:
+-    return update(
+-        user_table,
+-        whereclause=user_table.c.id == user_id,
+-        values={"name": new_name},
+-    )
++    return update(user_table).where(user_table.c.id == user_id).values({"name": new_name})
+
+--- a/src/demo_repo/models.py
++++ b/src/demo_repo/models.py
+@@ -1,5 +1,5 @@
+ from sqlalchemy import ForeignKey, Integer, String
+-from sqlalchemy.ext.declarative import declarative_base
++from sqlalchemy.orm import declarative_base
+ from sqlalchemy.orm import Mapped, mapped_column, relationship
+ 
+ Base = declarative_base()

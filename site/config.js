@@ -1,0 +1,9 @@
+window.SA20_SITE_CONFIG = {
+  sellerName: "REPLACE_WITH_SELLER_NAME",
+  contactEmail: "REPLACE_WITH_CONTACT_EMAIL",
+  repoUrl: "REPLACE_WITH_PUBLIC_REPO_URL",
+  freeStartUrl: "",
+  paidPackUrl: "REPLACE_WITH_LEMON_SQUEEZY_PACK_URL",
+  asyncSupportUrl: "REPLACE_WITH_LEMON_SQUEEZY_SUPPORT_URL",
+  cloudflareAnalyticsToken: "REPLACE_WITH_CLOUDFLARE_ANALYTICS_TOKEN",
+};

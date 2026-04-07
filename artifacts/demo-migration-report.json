@@ -1,0 +1,147 @@
+{
+  "created_at": "2026-04-07T04:53:21.917840+00:00",
+  "file_results": [
+    {
+      "changed": false,
+      "diff": null,
+      "findings": [],
+      "parse_error": null,
+      "path": "src/demo_repo/__init__.py",
+      "transforms": []
+    },
+    {
+      "changed": true,
+      "diff": "--- a/src/demo_repo/legacy_queries.py\n+++ b/src/demo_repo/legacy_queries.py\n@@ -6,23 +6,19 @@\n \n \n def user_names(session: Session) -> list[str]:\n-    statement = select([User.name])\n+    statement = select(User.name)\n     return list(session.execute(statement).scalars())\n \n \n def get_user(session: Session, user_id: int) -> User | None:\n-    return session.query(User).get(user_id)\n+    return session.get(User, user_id)\n \n \n def users_with_addresses(session: Session) -> list[User]:\n     return list(\n-        session.query(User).options(joinedload(\"addresses\")).join(\"addresses\").all()\n+        session.query(User).options(joinedload(User.addresses)).join(User.addresses).all()\n     )\n \n \n def rename_user(user_table: Table, user_id: int, new_name: str) -> Update:\n-    return update(\n-        user_table,\n-        whereclause=user_table.c.id == user_id,\n-        values={\"name\": new_name},\n-    )\n+    return update(user_table).where(user_table.c.id == user_id).values({\"name\": new_name})\n",
+      "findings": [],
+      "parse_error": null,
+      "path": "src/demo_repo/legacy_queries.py",
+      "transforms": [
+        {
+          "confidence": 0.92,
+          "description": "Rewrite simple DML constructor kwargs to generative methods",
+          "occurrences": 1,
+          "transform_id": "dml_constructor_kwargs"
+        },
+        {
+          "confidence": 0.95,
+          "description": "Rewrite session.query(Model).get(pk) to session.get(Model, pk)",
+          "occurrences": 1,
+          "transform_id": "query_get"
+        },
+        {
+          "confidence": 0.97,
+          "description": "Rewrite select([..]) list syntax to positional arguments",
+          "occurrences": 1,
+          "transform_id": "select_list_syntax"
+        },
+        {
+          "confidence": 0.9,
+          "description": "Rewrite simple string relationship join() calls to attribute access",
+          "occurrences": 1,
+          "transform_id": "string_join"
+        },
+        {
+          "confidence": 0.88,
+          "description": "Rewrite simple string loader options to attribute access",
+          "occurrences": 1,
+          "transform_id": "string_loader_option"
+        }
+      ]
+    },
+    {
+      "changed": true,
+      "diff": "--- a/src/demo_repo/models.py\n+++ b/src/demo_repo/models.py\n@@ -1,5 +1,5 @@\n from sqlalchemy import ForeignKey, Integer, String\n-from sqlalchemy.ext.declarative import declarative_base\n+from sqlalchemy.orm import declarative_base\n from sqlalchemy.orm import Mapped, mapped_column, relationship\n \n Base = declarative_base()\n",
+      "findings": [],
+      "parse_error": null,
+      "path": "src/demo_repo/models.py",
+      "transforms": [
+        {
+          "confidence": 0.99,
+          "description": "Rewrite legacy declarative imports to sqlalchemy.orm",
+          "occurrences": 1,
+          "transform_id": "declarative_imports"
+        }
+      ]
+    },
+    {
+      "changed": false,
+      "diff": null,
+      "findings": [],
+      "parse_error": null,
+      "path": "tests/conftest.py",
+      "transforms": []
+    },
+    {
+      "changed": false,
+      "diff": null,
+      "findings": [],
+      "parse_error": null,
+      "path": "tests/test_legacy_queries.py",
+      "transforms": []
+    }
+  ],
+  "files_scanned": 5,
+  "mode": "apply",
+  "root_path": "C:\\Users\\thurs\\OneDrive - Oregon State University\\School\\Make some money\\Code\\artifacts\\demo_work_054bbdb1806d419891a8f8997b1a691e",
+  "validation_results": [
+    {
+      "command": [
+        "C:\\Users\\thurs\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "ruff",
+        "format",
+        "."
+      ],
+      "note": null,
+      "phase": "format",
+      "returncode": 0,
+      "skipped": false,
+      "stderr": "warning: Failed to write cache file `C:\\Users\\thurs\\OneDrive - Oregon State University\\School\\Make some money\\Code\\artifacts\\demo_work_054bbdb1806d419891a8f8997b1a691e\\ruff_cache\\0.15.9\\16927207187400503599`: Access is denied. (os error 5)\nwarning: Failed to write cache file `C:\\Users\\thurs\\OneDrive - Oregon State University\\School\\Make some money\\Code\\artifacts\\demo_work_054bbdb1806d419891a8f8997b1a691e\\ruff_cache\\0.15.9\\14979729026091127127`: Access is denied. (os error 5)\n",
+      "stdout": "1 file reformatted, 4 files left unchanged\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\thurs\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "mypy",
+        "src",
+        "tests"
+      ],
+      "note": null,
+      "phase": "typecheck",
+      "returncode": 0,
+      "skipped": false,
+      "stderr": "",
+      "stdout": "Success: no issues found in 5 source files\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\thurs\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "sa20_pack.build_runner"
+      ],
+      "note": null,
+      "phase": "build",
+      "returncode": 0,
+      "skipped": false,
+      "stderr": "",
+      "stdout": "src\\demo_repo\\__init__.py\nsrc\\demo_repo\\legacy_queries.py\nsrc\\demo_repo\\models.py\ntests\\conftest.py\ntests\\test_legacy_queries.py\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\thurs\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "note": null,
+      "phase": "test",
+      "returncode": 0,
+      "skipped": false,
+      "stderr": "",
+      "stdout": "....                                                                     [100%]\n"
+    }
+  ]
+}

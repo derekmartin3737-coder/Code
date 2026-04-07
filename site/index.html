@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>sa20-pack | SQLAlchemy 1.4 to 2.0 Migration Pack</title>
+    <meta
+      name="description"
+      content="Deterministic SQLAlchemy 1.4 to 2.0 migration for the boring breakages, with a report, manual-review findings, and validation."
+    />
+    <meta property="og:title" content="sa20-pack" />
+    <meta
+      property="og:description"
+      content="Deterministic SQLAlchemy 1.4 to 2.0 migration for the boring breakages."
+    />
+    <meta property="og:image" content="og-preview.svg" />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="config.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap nav">
+        <a class="brand" href="index.html">sa20-pack</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="pricing.html">Pricing</a>
+          <a href="demo.html">Demo</a>
+          <a href="policies.html">Policies</a>
+          <a href="#" data-repo-link>Repo</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="warning" id="launch-warning" aria-live="polite"></section>
+
+      <section class="lead">
+        <p class="kicker">SQLAlchemy 1.4 -> 2.0</p>
+        <h1>Fix the repetitive breakage first. Flag the risky parts next.</h1>
+        <p class="subhead">
+          Run the free scan on a real repo. See a machine-generated report, the
+          exact file diffs, unsupported patterns, and whether validation still
+          passes after the migration.
+        </p>
+        <div class="actions">
+          <a class="button" href="#" data-free-link>Run the free scan first</a>
+          <a class="button secondary" href="#" data-pack-link
+            >Buy the wider edge-case pack</a
+          >
+          <a class="button secondary" href="#" data-support-link
+            >Need async support?</a
+          >
+        </div>
+        <p class="caption">
+          Deterministic transforms first. Ambiguous cases go to manual review.
+          Validation is part of the result.
+        </p>
+      </section>
+
+      <section class="section">
+        <div class="grid two">
+          <div>
+            <h2>Free scan, then proof</h2>
+            <p>
+              The free tier rewrites the safest high-frequency breakages, emits a
+              JSON report, shows the diff, and tells you whether your repo still
+              typechecks, builds, and tests.
+            </p>
+            <div class="metric-strip">
+              <div class="metric">
+                <strong>5</strong>
+                <span>demo files scanned</span>
+              </div>
+              <div class="metric">
+                <strong>6</strong>
+                <span>deterministic transforms</span>
+              </div>
+              <div class="metric">
+                <strong>4/4</strong>
+                <span>validation phases passed</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h2>Run it</h2>
+            <pre class="code-block">python -m sa20_pack.cli path/to/repo --apply --diff --report migration-report.json</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>What the report shows</h2>
+        <pre class="report-preview">Status: validated
+Files scanned: 5
+Files changed: 2
+Transforms applied: 6
+Unsupported findings: 0
+Overall confidence: 0.935
+
+[format] passed
+[typecheck] passed
+[build] passed
+[test] passed</pre>
+      </section>
+
+      <section class="section">
+        <div class="grid two">
+          <div>
+            <h2>Automated today</h2>
+            <ul class="clean">
+              <li><code>select([..])</code> list syntax</li>
+              <li><code>session.query(Model).get(pk)</code></li>
+              <li>simple string relationship <code>join()</code></li>
+              <li>simple string loader options</li>
+              <li>legacy DML constructor kwargs</li>
+              <li>legacy declarative imports</li>
+            </ul>
+          </div>
+          <div>
+            <h2>Flagged instead of guessed</h2>
+            <ul class="clean">
+              <li><code>engine.execute(...)</code></li>
+              <li>dotted loader paths</li>
+              <li>multi-hop string joins</li>
+              <li>removed <code>Query</code> helpers outside current coverage</li>
+              <li>parse failures</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Choose the path that fits the repo</h2>
+        <div class="grid three">
+          <section class="offer">
+            <p class="offer-label">Free</p>
+            <h3>Scan and qualify</h3>
+            <p>
+              Run the public CLI, inspect the diff, and see whether the repo is
+              a fit before spending money.
+            </p>
+            <a class="button" href="#" data-free-link>Open the repo</a>
+          </section>
+          <section class="offer">
+            <p class="offer-label">One-time pack</p>
+            <h3>Wider edge-case coverage</h3>
+            <p>
+              Add broader deterministic coverage, richer reporting, and tighter
+              rollout docs for teams that want fewer manual edits.
+            </p>
+            <a class="button secondary" href="#" data-pack-link
+              >Open paid pack checkout</a
+            >
+          </section>
+          <section class="offer">
+            <p class="offer-label">Fixed scope</p>
+            <h3>Async migration review</h3>
+            <p>
+              Buy a bounded triage package when you need help classifying a real
+              repo without turning this into open-ended consulting.
+            </p>
+            <a class="button secondary" href="#" data-support-link
+              >Open async support checkout</a
+            >
+          </section>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="grid two">
+          <div>
+            <h2>What buyers are paying for</h2>
+            <p>
+              Less repetitive cleanup, clearer unsupported buckets, and a
+              migration report that tells a team what happened.
+            </p>
+            <p>
+              The paid layer earns its keep on ugly edge cases, rollout
+              confidence, and better docs for the people approving migration
+              spend.
+            </p>
+          </div>
+          <div>
+            <h2>What this is not</h2>
+            <p>
+              It is not a full SQLAlchemy 2.0 migration robot. It does not fake
+              support for transaction semantics, async migration, or full
+              <code>Query</code> to <code>select()</code> rewrites.
+            </p>
+            <p>
+              If your repo fails validation after changes, that is a failed
+              migration run, not a quiet success.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>FAQ</h2>
+        <div class="faq-list">
+          <section class="faq-item">
+            <h3>Why not just use the migration guide?</h3>
+            <p>
+              You still should. This exists to remove the repetitive edits and
+              leave the human review for the dangerous parts.
+            </p>
+          </section>
+          <section class="faq-item">
+            <h3>How do I know whether it worked?</h3>
+            <p>
+              The report shows files changed, transforms applied, unsupported
+              findings, and the validation result for format, typecheck, build,
+              and tests.
+            </p>
+          </section>
+          <section class="faq-item">
+            <h3>What if my repo is outside current coverage?</h3>
+            <p>
+              Use the free scan first. If the unsupported bucket is still faster
+              to fix by hand, do not buy. If the unsupported patterns are the
+              recurring expensive ones, that is where the paid layer helps.
+            </p>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <p class="footer-title">sa20-pack</p>
+          <p class="caption">
+            Deterministic SQLAlchemy 1.4 to 2.0 migration for the boring
+            breakages.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="pricing.html">Pricing</a>
+          <a href="demo.html">Demo</a>
+          <a href="policies.html">Policies</a>
+          <a href="#" data-doc-path="docs/quickstart.md">Quickstart</a>
+          <a href="#" data-doc-path="docs/comparison.md">Comparison</a>
+          <a href="#" data-repo-link>GitHub repo</a>
+          <a href="#" data-contact-link>Contact</a>
+        </div>
+        <p class="caption footer-note">
+          Operated by <span data-seller-name>the seller</span>. Questions:
+          <a href="#" data-contact-link><span data-contact-email>email</span></a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

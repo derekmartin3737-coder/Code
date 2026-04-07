@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo | sa20-pack</title>
+    <meta
+      name="description"
+      content="See the failing-before and passing-after demo for the SQLAlchemy 1.4 to 2.0 migration pack."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="config.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap nav">
+        <a class="brand" href="index.html">sa20-pack</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="pricing.html">Pricing</a>
+          <a href="demo.html">Demo</a>
+          <a href="policies.html">Policies</a>
+          <a href="#" data-repo-link>Repo</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="warning" id="launch-warning" aria-live="polite"></section>
+      <section class="page-title">
+        <p class="kicker">Public proof</p>
+        <h1>Failing before. Passing after.</h1>
+        <p>
+          The included fixture repo starts with SQLAlchemy 2.0-breaking legacy
+          patterns. The codemod rewrites the safe parts, emits a report, and the
+          fixture passes after validation.
+        </p>
+      </section>
+
+      <section class="section stack">
+        <section class="page-panel">
+          <h2>Fixture repo</h2>
+          <p><code>fixtures/demo_repo</code></p>
+          <ul class="clean">
+            <li><code>select([User.name])</code></li>
+            <li><code>joinedload("addresses")</code></li>
+            <li><code>join("addresses")</code></li>
+            <li><code>update(..., whereclause=..., values=...)</code></li>
+            <li><code>session.query(User).get(...)</code></li>
+          </ul>
+        </section>
+
+        <section class="page-panel">
+          <h2>Run the migration</h2>
+          <pre class="code-block">python -m sa20_pack.cli fixtures/demo_repo --apply --diff --report artifacts/demo-migration-report.json</pre>
+        </section>
+
+        <section class="page-panel">
+          <h2>What changed</h2>
+          <pre class="code-block">- statement = select([User.name])
++ statement = select(User.name)
+
+- return session.query(User).get(user_id)
++ return session.get(User, user_id)
+
+- joinedload("addresses")
++ joinedload(User.addresses)</pre>
+        </section>
+
+        <section class="page-panel">
+          <h2>Why this matters</h2>
+          <p>
+            The selling point is not just a diff. It is a diff plus a report plus
+            a validation result that tells a team whether the migration still
+            leaves them in a passing state.
+          </p>
+          <div class="page-actions">
+            <a class="button" href="#" data-doc-path="docs/demo.md"
+              >Open full demo doc</a
+            >
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="#" data-doc-path="artifacts/demo-migration-report.json"
+            >JSON report</a
+          >
+          <a href="#" data-doc-path="artifacts/demo-migration.diff">Diff</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
